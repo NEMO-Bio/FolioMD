@@ -1,0 +1,27 @@
+name: 問題回報 / Bug report
+description: 回報排版、編輯、匯出或本機接入問題
+labels: [bug]
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: 問題與重現步驟 / What happened?
+      description: 請描述操作、實際結果及預期結果。
+    validations:
+      required: true
+  - type: textarea
+    id: sample
+    attributes:
+      label: 最小 Markdown 範例 / Minimal Markdown sample
+      description: 可附截圖或 git diff。請先移除私人內容和憑證。
+      render: markdown
+  - type: dropdown
+    id: mode
+    attributes:
+      label: 執行環境 / Runtime
+      options:
+        - GitHub Pages 線上示範
+        - 本機工作區 / Local server or CLI
+        - MCP
+    validations:
+      required: true

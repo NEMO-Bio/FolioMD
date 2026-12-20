@@ -1,0 +1,44 @@
+{
+  "id": "song-imperial",
+  "name": "素宣御批",
+  "light": {
+    "id": "xuan",
+    "name": "素宣松煙",
+    "use": "日間素紙",
+    "motif": "竹毫行墨",
+    "stamp": "柒",
+    "dark": false,
+    "colors": {
+      "bg": "#FCFAF5",
+      "panel": "#F3EFE6",
+      "ink": "#1F1E1C",
+      "primary": "#2E5955",
+      "seal": "#B63B2E",
+      "mute": "#6E6A61",
+      "border": "#E6DFD3",
+      "chrome": "#F8F5EE",
+      "bar": "#FFFDF9",
+      "rubric": "#B63B2E"
+    }
+  },
+  "dark": {
+    "id": "ink",
+    "name": "漆器徽墨",
+    "use": "夜間濃墨",
+    "motif": "硯池松煙",
+    "stamp": "捌",
+    "dark": true,
+    "colors": {
+      "bg": "#181817",
+      "panel": "#222220",
+      "ink": "#E8E4DA",
+      "primary": "#68A39B",
+      "seal": "#D65A4B",
+      "mute": "#ABA69D",
+      "border": "#373633",
+      "chrome": "#1D1D1B",
+      "bar": "#292826",
+      "rubric": "#E67D6D"
+    }
+  }
+}

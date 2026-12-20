@@ -1,0 +1,92 @@
+.folioBar {
+  position: sticky;
+  top: 0;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 0 clamp(18px, 5vw, 70px);
+  height: 48px;
+  background: var(--chrome);
+  border-bottom: 1px solid var(--border);
+  color: var(--primary);
+  z-index: 10;
+  font: 14px var(--ui);
+}
+.folioBar > a {
+  font: 700 19px var(--serif);
+  letter-spacing: 0.1em;
+  color: var(--seal);
+  text-decoration: none;
+}
+.folioBar button {
+  margin-left: auto;
+  color: var(--primary);
+}
+.folioBar details {
+  position: relative;
+}
+.folioBar details div {
+  background: var(--bg);
+  position: absolute;
+  top: 34px;
+  left: -12px;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+  padding: 10px;
+  width: min(64vw, 320px);
+  max-height: 70vh;
+  overflow: auto;
+}
+.folioBar details a {
+  display: block;
+  padding: 6px 12px;
+  line-height: 1.6;
+  color: var(--ink);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.folioBar details a:hover {
+  background: var(--tint);
+}
+summary {
+  cursor: pointer;
+}
+.block {
+  scroll-margin-top: 72px;
+}
+.codebox summary {
+  font: 13px var(--ui);
+  color: var(--mute);
+  padding: 10px 15px;
+}
+article img {
+  cursor: zoom-in;
+}
+.folioZoom {
+  padding: 0;
+  border: 0;
+  background: var(--bg);
+  cursor: zoom-out;
+  margin: auto;
+}
+.folioZoom::backdrop {
+  background: #15140ec9;
+}
+.folioZoom img {
+  display: block;
+  max-width: 94vw;
+  max-height: 90vh;
+  object-fit: contain;
+}
+th[aria-sort='ascending'] button:after {
+  content: ' ↑';
+}
+th[aria-sort='descending'] button:after {
+  content: ' ↓';
+}
+@media print {
+  .folioBar,
+  .folioZoom {
+    display: none;
+  }
+}

@@ -1,0 +1,466 @@
+.tabRail {
+  position: relative;
+  --tab-height: 36px;
+  --tab-width: 174px;
+  --tab-min: 154px;
+  --tab-radius: 3px;
+  --tab-gap: 4px;
+  --tab-font: 13px;
+  --tab-hover: color-mix(in srgb, var(--ink) 6%, transparent);
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  align-self: stretch;
+}
+[data-theme='dark'] .tabRail {
+  --tab-hover: #ffffff10;
+}
+.tabs {
+  position: relative;
+  flex: 0 1 auto;
+  align-self: stretch;
+  min-width: 0;
+  gap: var(--tab-gap);
+  padding: 0 3px;
+  scroll-padding-inline: 3px;
+  overflow: auto hidden;
+  scrollbar-width: none;
+}
+.tabs::-webkit-scrollbar {
+  display: none;
+}
+.tabs[data-left] {
+  --fade-start: 10px;
+}
+.tabs[data-right] {
+  --fade-end: 10px;
+}
+.tabs:is([data-left], [data-right]) {
+  mask-image: linear-gradient(
+    to right,
+    transparent 0,
+    black var(--fade-start, 0px),
+    black calc(100% - var(--fade-end, 0px)),
+    transparent 100%
+  );
+}
+
+.tab,
+.groupHead {
+  display: flex;
+  align-items: center;
+  position: relative;
+  height: var(--tab-height);
+  line-height: 20px;
+  font-size: var(--tab-font);
+  border-radius: var(--tab-radius);
+  transition:
+    background-color 0.14s,
+    box-shadow 0.14s,
+    color 0.14s,
+    opacity 0.14s,
+    translate 0.16s cubic-bezier(0.2, 0.8, 0.24, 1),
+    scale 0.18s cubic-bezier(0.2, 0.8, 0.24, 1);
+}
+.tab {
+  flex: 0 1 var(--tab-width);
+  width: var(--tab-width);
+  min-width: var(--tab-min);
+  cursor: pointer;
+  gap: 8px;
+  padding: 0 7px 0 12px;
+  color: var(--mute);
+  font-weight: 480;
+}
+.tab[aria-selected='true'] {
+  color: var(--primary);
+  font-weight: 610;
+}
+.tab[aria-selected='true']::before,
+.groupHead.current.fold::before {
+  content: '';
+  position: absolute;
+  bottom: -9px;
+  height: 2px;
+  width: 32px;
+  left: calc(50% - 16px);
+  background: var(--primary);
+  pointer-events: none;
+}
+.tab[aria-selected='false']:hover {
+  background: var(--tab-hover);
+  color: var(--ink);
+}
+.tab[aria-selected='false']:not(:hover) + .tab[aria-selected='false']:not(:hover)::before {
+  content: '';
+  width: 1px;
+  height: 16px;
+  position: absolute;
+  left: calc(-1 * var(--tab-gap) / 2);
+  background: color-mix(in srgb, var(--mute) 23%, transparent);
+}
+.tab > svg {
+  width: 16px;
+  height: 16px;
+}
+.tab[aria-selected='true'] > svg {
+  color: var(--group, var(--primary));
+}
+.tab > span {
+  flex: 1;
+  min-width: 0;
+}
+.tab:focus-visible {
+  outline-offset: -2px;
+}
+
+.tab .icon,
+.groupHead .groupOptions {
+  width: 22px;
+  height: 22px;
+  flex: none;
+  border-radius: 5px;
+  color: inherit;
+}
+.tab .icon {
+  opacity: 0;
+  transition:
+    opacity 0.12s,
+    background 0.12s;
+}
+.tab .icon svg,
+.groupOptions svg.lucide {
+  width: 14px;
+  height: 14px;
+}
+.tab:not([data-dirty])[aria-selected='true'] .icon,
+.tab:hover .icon,
+.tab:focus-within .icon {
+  opacity: 1;
+}
+.tab .icon:not(:disabled):hover,
+.groupOptions:hover,
+.groupOptions[data-state='open'] {
+  background: color-mix(in srgb, currentColor 10%, transparent);
+}
+.tab i,
+.groupHead i {
+  width: 7px;
+  height: 7px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--seal);
+}
+.tab i {
+  position: absolute;
+  right: 14.5px;
+  pointer-events: none;
+}
+.tab:hover i,
+.tab:focus-within i {
+  opacity: 0;
+}
+.tabRail .new,
+.tabPicker {
+  width: 30px;
+  height: 30px;
+  border-radius: 4px;
+  position: relative;
+  color: var(--body);
+  flex: none;
+}
+.tabRail .new {
+  margin-left: 4px;
+}
+.tabRail .new svg {
+  width: 19px;
+  height: 19px;
+}
+.tabPicker svg.lucide {
+  width: 16px;
+  height: 16px;
+}
+.tabRail .new:not(:disabled):hover,
+.tabPicker:hover,
+.tabPicker[data-state='open'] {
+  background: var(--tab-hover);
+}
+.groupHead,
+.tab.grouped,
+.groupColor,
+.groupDot {
+  --stripe: oklch(54% 0.105 var(--hue));
+  --group: oklch(42% 0.09 var(--hue));
+  --wash: color-mix(in srgb, var(--stripe) 12%, var(--bar));
+}
+[data-theme='dark'] :is(.groupHead, .tab.grouped, .groupColor, .groupDot) {
+  --stripe: oklch(71% 0.1 var(--hue));
+  --group: oklch(80% 0.085 var(--hue));
+  --wash: color-mix(in srgb, var(--stripe) 16%, var(--bar));
+}
+.groupHead {
+  color: var(--group);
+  background: var(--wash);
+  padding: 0 7px 0 0;
+  flex: 0 0 auto;
+  width: calc(var(--tab-width) - 20px);
+  font-weight: 600;
+}
+.groupHead:hover,
+.groupHead:focus-within {
+  background: color-mix(in srgb, var(--stripe) 8%, var(--wash));
+}
+.groupHead.current.fold {
+  color: var(--primary);
+}
+.groupLabel {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0 6px 0 10px;
+  gap: 6px;
+  justify-content: flex-start;
+  border-radius: inherit;
+}
+.groupLabel svg.lucide {
+  width: 15px;
+  height: 15px;
+  stroke-width: 2.1;
+}
+.groupLabel span {
+  min-width: 0;
+}
+.groupLabel small {
+  flex: none;
+  display: grid;
+  place-items: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  font-size: 11px;
+  line-height: 1;
+  font-weight: 610;
+  font-variant-numeric: tabular-nums;
+  background: color-mix(in srgb, var(--group) 10%, transparent);
+  border-radius: 6px;
+}
+.groupHead input {
+  width: 100%;
+  margin-left: 7px;
+  font: inherit;
+  color: inherit;
+  padding: 2px 6px;
+  background: var(--bar);
+  border-radius: 4px;
+  outline: 1px solid var(--stripe);
+}
+.groupHead:not(.fold)::after,
+.grouped::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  right: calc(-1 * var(--tab-gap));
+  height: 1px;
+  opacity: 0.64;
+  background: var(--stripe);
+  pointer-events: none;
+}
+.groupHead:not(.fold)::after {
+  left: 3px;
+  border-radius: 3px 0 0 3px;
+}
+.grouped[data-last]::after {
+  right: 3px;
+  border-radius: 0 3px 3px 0;
+}
+.groupPalette {
+  display: flex;
+  gap: 7px;
+  justify-content: space-between;
+  padding: 6px;
+}
+.menu .groupColor[role='menuitem'] {
+  background: oklch(52% 0.108 var(--hue));
+  border-radius: 50%;
+  color: white;
+  width: 22px;
+  height: 22px;
+  justify-content: center;
+  padding: 0;
+}
+.menu .groupColor[data-highlighted] {
+  outline: 2px solid var(--stripe);
+  outline-offset: 2px;
+}
+.groupColor svg.lucide {
+  width: 14px;
+  height: 14px;
+  stroke-width: 3;
+}
+.groupDot {
+  width: 10px;
+  height: 10px;
+  margin-inline: 3px;
+  border-radius: 50%;
+  background: var(--stripe);
+  flex: none;
+}
+.fileItem {
+  max-width: min(350px, 88vw);
+}
+.fileItem small {
+  max-width: 105px;
+}
+.fileItem span {
+  flex: 1;
+  min-width: 0;
+}
+
+.tab,
+.groupHead,
+.groupLabel {
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+.tabRail[data-dragging],
+.tabRail[data-dragging] * {
+  cursor: grabbing;
+}
+.tabRail[data-dragging] .tab .icon {
+  opacity: 0;
+}
+.tabRail [data-moving] {
+  opacity: 0.38;
+  scale: 0.86;
+  background: var(--tab-hover);
+}
+.tabRail [data-shift='left'] {
+  translate: -5px 0;
+}
+.tabRail [data-shift='right'] {
+  translate: 5px 0;
+}
+.tabs > [data-shift='left']:first-child {
+  translate: -1px 0;
+}
+.tabs > [data-shift='right']:last-child {
+  translate: 1px 0;
+}
+.tabRail [data-drop='join'] {
+  background: color-mix(in srgb, var(--primary) 10%, var(--bar));
+  box-shadow:
+    inset 0 0 0 1.5px var(--primary),
+    0 0 14px color-mix(in srgb, var(--primary) 22%, transparent);
+  color: var(--primary);
+  scale: 1.016;
+}
+.tabLight {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  height: 30px;
+  width: 2.5px;
+  translate: calc(var(--notch, 0px) - 1.25px) -50%;
+  border-radius: 3px;
+  background: var(--primary);
+  box-shadow: 0 0 6px color-mix(in srgb, var(--primary) 52%, transparent);
+  opacity: 0;
+  transition:
+    translate 0.15s cubic-bezier(0.18, 0.82, 0.25, 1),
+    opacity 0.105s;
+  pointer-events: none;
+  z-index: 3;
+}
+.tabLight[data-lit] {
+  opacity: 1;
+}
+.tabLight::before {
+  content: '';
+  position: absolute;
+  inset: -10px -32px;
+  background: radial-gradient(
+    ellipse closest-side,
+    color-mix(in srgb, var(--primary) 27%, transparent),
+    transparent
+  );
+}
+.tabFlight {
+  position: fixed;
+  left: 0;
+  top: 0;
+  translate: var(--flight-x) var(--flight-y);
+  z-index: 25;
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  color: var(--primary);
+  background: var(--bar);
+  box-shadow:
+    0 3px 9px #30261526,
+    0 0 0 1px color-mix(in srgb, var(--primary) 25%, transparent);
+  pointer-events: none;
+  animation: tabLift 0.18s cubic-bezier(0.2, 0.8, 0.24, 1);
+}
+.tabFlight svg.lucide {
+  width: 16px;
+  height: 16px;
+}
+@keyframes tabLift {
+  from {
+    scale: 1.42;
+    opacity: 0.63;
+  }
+  to {
+    scale: 1;
+    opacity: 1;
+  }
+}
+@media (max-width: 1150px) {
+  .tabRail {
+    --tab-width: 168px;
+    --tab-min: 150px;
+  }
+  .tab {
+    padding-inline: 9px 7px;
+    gap: 5px;
+  }
+}
+@media (max-width: 700px) {
+  .tab[aria-selected='true']::before,
+  .groupHead.current.fold::before {
+    bottom: -7px;
+  }
+  .tabRail {
+    --tab-height: 34px;
+    --tab-width: 148px;
+    --tab-font: 12px;
+    --tab-min: 136px;
+  }
+  .tabRail .new,
+  .tabPicker {
+    width: 26px;
+  }
+  .groupHead {
+    padding-right: 5px;
+  }
+  .groupLabel {
+    padding-inline: 6px 4px;
+    gap: 4px;
+  }
+}
+@media (hover: none) {
+  .tab:not([data-dirty]) .icon {
+    opacity: 1;
+  }
+  .tab[data-dirty] i {
+    position: static;
+  }
+  .tab[data-dirty] .icon {
+    opacity: 1;
+  }
+}

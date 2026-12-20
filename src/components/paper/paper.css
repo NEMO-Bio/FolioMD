@@ -1,0 +1,650 @@
+.paperTrigger,
+.trialName,
+.toBook {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--primary);
+  font: 600 14px var(--serif);
+  letter-spacing: 0.03em;
+}
+.paperTrigger {
+  padding: 0 8px;
+  height: 32px;
+  border-radius: 4px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.paperTrigger:hover,
+.paperTrigger[data-state='open'] {
+  background: var(--tint);
+}
+.paperTrigger .paperMotif,
+.trialName .paperMotif {
+  width: 25px;
+  height: 25px;
+  stroke-width: 2.8;
+}
+.toolbar .paperTrigger svg.lucide {
+  width: 12px;
+  height: 12px;
+}
+.paperCurtain {
+  position: fixed;
+  inset: 0;
+  background: #181c1b61;
+  backdrop-filter: blur(4px);
+  z-index: 120;
+}
+.trialCurtain {
+  overflow-y: auto;
+  scrollbar-width: none;
+  overscroll-behavior: contain;
+  background: transparent;
+  backdrop-filter: none;
+}
+.paperAlbum,
+.paperTrial {
+  position: fixed;
+  z-index: 121;
+  left: 50%;
+  background: var(--bar);
+  color: var(--ink);
+  box-shadow:
+    0 18px 80px #0b151636,
+    0 0 0 1px var(--border);
+  outline: none;
+}
+.paperAlbum {
+  top: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 6px;
+  width: min(94vw, 1280px, max(960px, 143dvh));
+  max-height: 94dvh;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 0 clamp(17px, 2vw, 32px) clamp(17px, 2vw, 32px);
+}
+.albumTitle {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-block: clamp(16px, 2.65vh, 29px);
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: var(--bar);
+}
+.albumTitle h2 {
+  margin: 0;
+  font: 750 clamp(22px, 2vw, 28px)/1.3 var(--serif);
+  letter-spacing: 0.11em;
+}
+.albumTitle .seal {
+  width: 30px;
+  height: 30px;
+}
+
+.albumHint {
+  font-size: 13px;
+  color: var(--mute);
+  margin-right: 7px;
+}
+.paperBook {
+  container-type: inline-size;
+}
+.paintedSet,
+.classicSet {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  box-shadow: 0 0 0 1px var(--border);
+}
+.classicSet {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: 1.35cqw;
+}
+.paperLeaf {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  background: var(--bg);
+  color: var(--ink);
+  border-radius: 0;
+  overflow: hidden;
+  --unit: 1cqw;
+}
+.paperLeaf:before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url('/xuan.svg');
+  opacity: 0.75;
+  pointer-events: none;
+}
+.paperLeaf:after {
+  position: absolute;
+  inset: 0;
+  content: '';
+  pointer-events: none;
+  border-left: 1px solid color-mix(in srgb, var(--ink) 10%, transparent);
+  background: linear-gradient(90deg, #18181506, transparent 5%);
+  transition: box-shadow 0.16s;
+}
+.paperLeaf:first-child:after {
+  border: none;
+}
+.paperLeaf:nth-child(even):after {
+  background: linear-gradient(270deg, #18181506, transparent 5%);
+}
+.paperLeaf:hover:after,
+.paperLeaf:focus-visible:after {
+  box-shadow: inset 0 0 0 2px var(--primary);
+}
+.paperLeaf[aria-pressed='true']:after {
+  box-shadow: inset 0 0 0 2px var(--primary);
+}
+.paperLeaf:focus-visible {
+  outline: 2px solid var(--rubric);
+  outline-offset: 2px;
+  z-index: 2;
+}
+.motifField {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: calc(7.3 * var(--unit));
+  padding-top: calc(0.65 * var(--unit));
+  color: var(--primary);
+}
+.motifField .paperMotif {
+  width: calc(4.85 * var(--unit));
+  height: auto;
+  transition: transform 0.24s;
+}
+@media (hover: hover) {
+  .paperLeaf:hover .paperMotif {
+    transform: translateY(-2px) scale(1.08);
+  }
+}
+.paperCaption {
+  display: flex;
+  align-items: start;
+  justify-content: center;
+  gap: calc(1.13 * var(--unit));
+  height: calc(14.6 * var(--unit));
+  padding-top: calc(0.3 * var(--unit));
+  position: relative;
+  z-index: 1;
+}
+.paperName,
+.paperLegend span {
+  writing-mode: vertical-rl;
+  white-space: nowrap;
+  text-orientation: upright;
+}
+.paperName {
+  font: 740 calc(2.57 * var(--unit))/1.05 var(--serif);
+  letter-spacing: 0.14em;
+}
+.paperLegend {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(0.92 * var(--unit));
+  padding-top: calc(0.28 * var(--unit));
+  color: var(--primary);
+}
+.paperLegend span {
+  font: 550 calc(1.12 * var(--unit))/1.1 var(--serif);
+  letter-spacing: 0.2em;
+}
+.paperLegend b {
+  display: grid;
+  place-items: center;
+  width: calc(1.86 * var(--unit));
+  height: calc(1.86 * var(--unit));
+  color: var(--rubric);
+  border: 1px solid currentColor;
+  outline: 1px solid currentColor;
+  outline-offset: -3px;
+  border-radius: 2px;
+  font: 740 calc(1.21 * var(--unit))/1 var(--serif);
+  padding-top: 1px;
+}
+.paperHills {
+  width: 100%;
+  aspect-ratio: 240/217;
+  background: url('/album-landscape.webp') var(--horizon) bottom/600% auto no-repeat;
+  display: block;
+  margin-top: calc(-0.7 * var(--unit));
+}
+.paperTones {
+  display: grid;
+  width: 100%;
+  padding: calc(1.48 * var(--unit)) calc(1.72 * var(--unit));
+  gap: calc(0.63 * var(--unit));
+  border-top: 1px solid var(--border);
+}
+.paperTone {
+  display: flex;
+  align-items: center;
+  color: var(--mute);
+  font: 500 max(11px, calc(1.05 * var(--unit)))/1.35 var(--ui);
+  white-space: nowrap;
+}
+.paperTone i {
+  width: calc(1.55 * var(--unit));
+  height: calc(1.55 * var(--unit));
+  margin-right: calc(0.76 * var(--unit));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 17%, transparent);
+}
+.paperTone code {
+  margin-left: auto;
+  color: var(--ink);
+  font: 450 max(11px, calc(1.1 * var(--unit)))/1 var(--mono);
+}
+.paperChosen {
+  position: absolute;
+  top: 0;
+  right: calc(1.04 * var(--unit));
+  background: var(--primary);
+  color: var(--bg);
+  width: calc(1.9 * var(--unit));
+  height: calc(2.55 * var(--unit));
+  display: grid;
+  place-items: center;
+  padding-bottom: calc(0.45 * var(--unit));
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 80%, 0 100%);
+  z-index: 2;
+}
+.paperChosen svg.lucide {
+  width: 71%;
+  height: auto;
+  stroke-width: 2.3;
+}
+.classicLeaf {
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-start;
+  gap: calc(1.48 * var(--unit));
+  padding: calc(1.15 * var(--unit)) calc(1.84 * var(--unit));
+  text-align: left;
+}
+.classicLeaf .motifField {
+  padding: 0;
+  width: calc(4.55 * var(--unit));
+  height: auto;
+}
+.classicLeaf .paperCaption {
+  flex-direction: column-reverse;
+  gap: calc(0.33 * var(--unit));
+  height: auto;
+  padding: 0;
+}
+.classicLeaf .paperLegend,
+.classicLeaf .paperTones {
+  flex-direction: row;
+  display: flex;
+  padding: 0;
+}
+.classicLeaf .paperLegend {
+  flex-direction: row-reverse;
+  gap: calc(0.46 * var(--unit));
+}
+.classicLeaf .paperLegend b {
+  font-size: calc(0.98 * var(--unit));
+  height: calc(1.4 * var(--unit));
+  width: calc(1.4 * var(--unit));
+  outline: 0;
+}
+.classicLeaf .paperName,
+.classicLeaf .paperLegend span {
+  writing-mode: horizontal-tb;
+}
+.classicLeaf .paperName {
+  font-size: calc(1.8 * var(--unit));
+}
+.classicLeaf .paperTones {
+  width: auto;
+  margin-left: auto;
+  gap: calc(0.48 * var(--unit));
+  border: 0;
+  margin-right: calc(1.8 * var(--unit));
+}
+.classicLeaf .paperTone :is(span, code) {
+  display: none;
+}
+.classicLeaf .paperTone i {
+  margin: 0;
+  width: calc(2.15 * var(--unit));
+  height: calc(2.15 * var(--unit));
+}
+.paperTrial {
+  bottom: clamp(28px, 6vh, 64px);
+  transform: translateX(-50%);
+  border: 1px solid var(--border);
+  padding: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  white-space: nowrap;
+  font-size: 13px;
+  max-width: 96vw;
+  border-radius: 6px;
+  box-shadow:
+    0 6px 30px #1b211a28,
+    0 1px 3px #10171624;
+}
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.trialRule {
+  height: 16px;
+  width: 1px;
+  background: var(--border);
+  margin-inline: 6px;
+}
+.trialSwitch {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.trialSwitch .trialName {
+  font-size: 16px;
+  letter-spacing: 0.06em;
+}
+.paperTrial > button {
+  border-radius: 4px;
+  padding: 0 11px;
+  height: 34px;
+  color: var(--ink);
+  font: 500 13px var(--ui);
+}
+.paperTrial > button:not(.usePaper):hover,
+.comparePaper[aria-pressed='true'] {
+  background: var(--tint);
+}
+.paperTrial .usePaper {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+.paperTrial .usePaper:enabled:hover {
+  filter: brightness(1.1);
+}
+.paperTrial button svg.lucide {
+  width: 16px;
+}
+
+.trialName {
+  padding: 4px;
+  border-radius: 3px;
+}
+.paperTrial .trialName svg.lucide {
+  width: 12px;
+  height: 12px;
+}
+.trialName:not([aria-expanded='true']) svg.lucide {
+  transform: rotate(180deg);
+}
+.trialName:hover,
+.trialName[aria-expanded='true'],
+.trialSwatches button:hover {
+  background: var(--tint);
+}
+.trialSwatches {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 0;
+  right: 0;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 10px 14px 13px;
+  background: var(--bar);
+  box-shadow: 0 6px 26px #1b211a20;
+  max-height: calc(100dvh - 170px);
+  overflow: auto;
+}
+.swatchHeading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--mute);
+  font-size: 12px;
+  margin-bottom: 8px;
+}
+.swatchHeading button {
+  padding: 5px 6px;
+  color: var(--primary);
+  font-size: 12px;
+}
+.paperTrial .swatchHeading svg.lucide {
+  width: 13px;
+  height: 13px;
+}
+.swatchList {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 4px;
+}
+.swatchList button {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 4px;
+  gap: 5px;
+  font-size: 12px;
+}
+.swatchList i {
+  width: 100%;
+  height: 26px;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 14%, transparent);
+}
+.swatchList code {
+  font: 12px var(--mono);
+  color: var(--mute);
+}
+@media (max-height: 800px) {
+  .paperAlbum {
+    padding: 0 18px 18px;
+  }
+  .albumTitle {
+    padding-block: 14px;
+  }
+}
+@media (max-width: 830px) {
+  .paperTrigger span,
+  .paperTrigger svg.lucide {
+    display: none;
+  }
+  .paperTrigger {
+    padding: 0 3px;
+  }
+}
+@media (max-width: 600px) {
+  .swatchList {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .trialSwitch .trialName {
+    font-size: 14px;
+    gap: 3px;
+  }
+  .trialSwitch {
+    gap: 0;
+  }
+  .trialSwitch .icon {
+    width: 26px;
+  }
+  .swatchHeading,
+  .swatchHeading button {
+    font-size: 11px;
+  }
+  .paperAlbum {
+    width: 95vw;
+    padding: 0 12px 12px;
+    max-height: 94dvh;
+  }
+  .albumTitle {
+    padding-block: 11px;
+    gap: 8px;
+  }
+
+  .albumTitle h2 {
+    font-size: 20px;
+  }
+  .albumTitle .seal {
+    height: 23px;
+    width: 23px;
+  }
+  .albumHint {
+    font-size: 11px;
+    margin: 0;
+  }
+  .paperTrial {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 6px 3px;
+    bottom: 42px;
+    width: min(94vw, 375px);
+  }
+  .trialSwitch {
+    grid-column: span 2;
+    justify-content: space-between;
+  }
+  .trialRule {
+    display: none;
+  }
+  .paperTrial > button {
+    padding: 0 5px;
+  }
+  .paperTrial .toBook {
+    justify-content: start;
+  }
+}
+@media (max-width: 380px) {
+  .albumHint {
+    display: none;
+  }
+  .paperTrigger .paperMotif {
+    width: 21px;
+    height: 21px;
+  }
+}
+@container (max-width:880px) {
+  .paintedSet {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .paperLeaf {
+    --unit: 1.75cqw;
+  }
+  .classicLeaf {
+    --unit: 1.5cqw;
+  }
+  .classicSet {
+    margin-top: 2.5cqw;
+  }
+  .paperTones {
+    padding-inline: 4.25cqw;
+  }
+}
+@container (max-width:610px) {
+  .paintedSet {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .paperLeaf {
+    --unit: 2.74cqw;
+  }
+  .classicLeaf {
+    --unit: 2.02cqw;
+    padding: 2cqw;
+    gap: 1.65cqw;
+  }
+  .classicLeaf .paperTones {
+    margin-right: 0;
+  }
+  .classicLeaf .paperLegend span {
+    display: none;
+  }
+  .classicLeaf .paperLegend b {
+    font-size: 2.25cqw;
+    height: 3.5cqw;
+    width: 3.5cqw;
+  }
+  .classicLeaf .paperName {
+    font-size: 3.75cqw;
+  }
+  .classicLeaf .paperChosen {
+    width: 5cqw;
+    height: 7cqw;
+    right: 0;
+  }
+  .classicLeaf .paperTone i {
+    width: 3.45cqw;
+    height: 3.45cqw;
+  }
+  .paperTones {
+    padding-inline: 6.6cqw;
+  }
+  .paperLegend b {
+    outline: none;
+  }
+}
+@container (max-width:440px) {
+  .classicSet {
+    grid-template-columns: 1fr;
+  }
+  .classicLeaf {
+    --unit: 2.9cqw;
+    padding: 2.4cqw 4cqw;
+  }
+  .classicLeaf .paperLegend span {
+    display: inline;
+    font-size: 3cqw;
+  }
+  .classicLeaf .paperName {
+    font-size: 4.65cqw;
+  }
+  .classicLeaf .paperTones {
+    margin-right: 3cqw;
+  }
+  .classicLeaf .paperTone i {
+    width: 5.2cqw;
+    height: 5.2cqw;
+  }
+  .paperLegend span,
+  .paperTone {
+    font-size: 3.4cqw;
+  }
+  .paperTone code {
+    font-size: 3.55cqw;
+  }
+  .paperLegend b {
+    width: 6cqw;
+    height: 6cqw;
+    font-size: 4cqw;
+  }
+  .paperChosen {
+    width: 5.9cqw;
+    height: 7.6cqw;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .motifField .paperMotif,
+  .paperLeaf:after {
+    transition: none;
+  }
+}
+@media print {
+  .paperTrial,
+  .paperAlbum,
+  .paperCurtain {
+    display: none !important;
+  }
+}

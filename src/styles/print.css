@@ -1,0 +1,127 @@
+@page {
+  margin: 17mm 15mm 18mm;
+  size: auto;
+}
+@media print {
+  :root,
+  :root[data-theme='dark'] {
+    color-scheme: light;
+    --ink: #111;
+    --body: #222;
+    --mute: #555;
+    --bg: white;
+    --panel: white;
+    --bar: white;
+    --border: #bbb;
+    --primary: #2e5955;
+    --soft: #f4f4f4;
+    --tint: #edf2ec;
+  }
+  .quoteAction,
+  .viewOnly,
+  header,
+  footer,
+  aside,
+  .toolbar,
+  .source,
+  .divider,
+  .boxTools,
+  .expand,
+  .editBlock,
+  .toast,
+  .search,
+  .zoomHint,
+  .scrim,
+  .conflict,
+  .overlay,
+  .modal,
+  .bubble,
+  th svg.lucide {
+    display: none !important;
+  }
+  body,
+  .readingColumn,
+  .app,
+  .workarea,
+  .panes,
+  .reader,
+  .tableScroll,
+  .codebox,
+  .academic,
+  .codeBody,
+  .codeBody pre {
+    display: block !important;
+    max-height: none !important;
+    height: auto !important;
+    width: auto !important;
+    overflow: visible !important;
+    container-type: normal;
+  }
+  article,
+  .wide article {
+    width: 100%;
+    max-width: none;
+    font-size: 11pt;
+    padding: 0;
+  }
+  .block.code,
+  .block.table {
+    margin: 12pt 0;
+  }
+  .paragraph:has(+ .block.table),
+  .heading,
+  .boxTools,
+  thead,
+  h1,
+  h2,
+  h3 {
+    break-after: avoid;
+  }
+  figure,
+  img,
+  tr,
+  .callout,
+  .math {
+    break-inside: avoid;
+  }
+  .tableScroll {
+    font-size: 8pt;
+  }
+  table {
+    table-layout: fixed;
+  }
+  th,
+  td,
+  th button {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    padding: 4pt 2pt;
+    position: static;
+    display: table-cell;
+  }
+  th button {
+    display: inline;
+  }
+  .codeBody pre,
+  .raw {
+    white-space: pre-wrap !important;
+    overflow-wrap: anywhere;
+    font-size: 8.5pt;
+    line-height: 1.45;
+    padding: 8pt;
+  }
+  [data-theme='dark'] .shiki span {
+    color: #222 !important;
+  }
+  .imageFrame {
+    display: block;
+  }
+  .imageFrame img {
+    max-height: 184mm;
+    margin: auto;
+  }
+  .katex-display {
+    overflow: visible;
+    font-size: 9pt;
+  }
+}

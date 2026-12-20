@@ -1,0 +1,363 @@
+.mathButtons,
+.graphTool,
+.chartBar,
+.chartFooter,
+.chartSelect,
+.chartTypes,
+.formulaBar,
+.plotZoom,
+.routeSummary,
+.plotPages {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.mathButtons {
+  justify-content: center;
+  flex-wrap: wrap;
+  margin: 0.6em 0 1.3em;
+}
+.block.math .katex-display {
+  margin-bottom: 0;
+}
+.graphButton {
+  color: var(--primary);
+  font-weight: 550;
+  font-family: var(--ui);
+}
+.mathButtons .graphButton {
+  background: var(--tint);
+  padding: 5px 11px;
+  border-radius: 4px;
+  font-size: 12.5px;
+}
+.graphButton:hover {
+  background: color-mix(in srgb, var(--primary) 12%, var(--bar));
+}
+.modal.chartDialog {
+  width: min(94vw, 906px);
+  padding: 0 26px;
+  border-radius: 9px;
+  overflow-x: hidden;
+  color: var(--ink);
+  background: var(--bar);
+  font: 14px/1.5 var(--sans);
+  font-variant-numeric: tabular-nums;
+}
+.chartDialog .modalTitle {
+  border-bottom: 1px solid var(--border);
+  min-height: 62px;
+}
+.chartDialog .modalTitle h2 {
+  font-weight: 640;
+}
+.chartContent {
+  padding: 17px 0 18px;
+}
+.chartBar,
+.formulaBar,
+.routeSummary {
+  justify-content: space-between;
+}
+.chartTypes {
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  background: var(--panel);
+}
+.chartTypes button {
+  color: var(--mute);
+  gap: 6px;
+  padding: 7px 13px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 510;
+}
+.chartTypes button:not(:disabled):hover {
+  background: var(--soft);
+}
+.chartTypes button[aria-pressed='true'],
+.chartTypes button[aria-pressed='true']:hover {
+  background: var(--tint);
+  color: var(--primary);
+  font-weight: 600;
+}
+.chartTypes button svg.lucide {
+  width: 15px;
+  height: 15px;
+}
+.suggest {
+  color: var(--primary);
+}
+span.suggest {
+  display: inline-flex;
+  align-items: center;
+  cursor: default;
+  background: none;
+}
+.chartSelect {
+  margin: 16px 0;
+  gap: 10px;
+}
+.chartSelect label {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  color: var(--mute);
+  white-space: nowrap;
+}
+.chartSelect select {
+  font: inherit;
+  font-weight: 510;
+  min-width: 0;
+  flex: 1;
+  cursor: pointer;
+  color: var(--body);
+  background: var(--bar);
+  border: 1px solid var(--border);
+  padding: 7px 10px;
+  border-radius: 4px;
+  text-overflow: ellipsis;
+}
+.chartSelect .icon:disabled {
+  opacity: 0.28;
+}
+.chartCaption {
+  font-weight: 590;
+  font-size: 15px;
+  margin: 24px 0 14px;
+  overflow-wrap: anywhere;
+}
+.plotFormula {
+  min-width: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 7px 0;
+  font-size: 19px;
+}
+.plotFormula .katex {
+  font-size: 1.17em;
+}
+.formulaBar {
+  gap: 16px;
+  margin-bottom: 14px;
+}
+.plotZoom {
+  gap: 2px;
+}
+.plotZoom button {
+  font-size: 17px;
+}
+.plotZoom .icon:last-child {
+  margin-left: 6px;
+}
+.plotFrame {
+  position: relative;
+  color: var(--body);
+  cursor: crosshair;
+}
+.chartGraphic {
+  width: 100%;
+  height: auto;
+  display: block;
+  overflow: hidden;
+}
+[data-theme='dark'] .chartDialog {
+  background: var(--panel);
+}
+.chartGraphic text {
+  user-select: none;
+}
+.plotTip {
+  background: var(--bar);
+  position: absolute;
+  width: 150px;
+  box-sizing: border-box;
+  font-size: 12px;
+  pointer-events: none;
+  box-shadow: var(--shadow);
+  display: grid;
+  gap: 3px;
+  border-radius: 5px;
+  padding: 9px 11px;
+  border: 1px solid var(--border);
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+.plotTip span:last-child {
+  color: var(--primary);
+}
+.plotEmpty {
+  padding: 98px 8px;
+  text-align: center;
+  color: var(--mute);
+}
+.plotPages {
+  font-size: 12px;
+  justify-content: center;
+  margin: 10px 0 0;
+}
+.plotPages button {
+  color: var(--primary);
+  padding: 5px;
+}
+.plotSliders {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+  margin: 20px 0 0;
+  gap: 18px;
+  padding: 14px 18px;
+}
+.plotSliders label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.plotSliders i {
+  font:
+    italic 19px Georgia,
+    serif;
+  width: 15px;
+}
+.plotSliders input {
+  width: 0;
+  flex: 1;
+  accent-color: var(--primary);
+  cursor: pointer;
+}
+.plotSliders output {
+  font-size: 13px;
+  color: var(--primary);
+  width: 38px;
+  text-align: right;
+}
+.chartFooter {
+  border-top: 1px solid var(--border);
+  padding: 14px 0 18px;
+  color: var(--mute);
+  font-size: 12.5px;
+  gap: 10px;
+}
+.chartFooter > div {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.chartFooter button {
+  flex: none;
+  font-size: 13px;
+}
+.chartFooter svg.lucide {
+  width: 15px;
+  height: 15px;
+}
+.chartFooter .primary:disabled {
+  opacity: 0.5;
+}
+.network [role='button'] {
+  cursor: pointer;
+  outline: none;
+}
+.network [role='button']:is(:hover, :focus-visible) circle {
+  stroke-width: 5px;
+}
+.network {
+  max-height: 340px;
+}
+.routeSummary {
+  align-items: center;
+  background: var(--tint);
+  border-radius: 5px;
+  padding: 12px 17px;
+  color: var(--primary);
+  font-size: 15px;
+}
+.routeSummary span {
+  font-size: 13px;
+}
+@media (max-width: 650px) {
+  .modal.chartDialog {
+    padding: 0 13px;
+    width: 96vw;
+    border-radius: 7px;
+  }
+  .chartDialog .modalTitle {
+    min-height: 50px;
+  }
+  .chartContent {
+    padding: 12px 0;
+  }
+  .chartBar,
+  .chartFooter,
+  .formulaBar,
+  .routeSummary {
+    flex-wrap: wrap;
+  }
+  .chartBar {
+    gap: 5px;
+  }
+  .chartTypes {
+    flex: 1;
+  }
+  .chartTypes button {
+    gap: 4px;
+    font-size: 12px;
+    white-space: nowrap;
+    flex: 1;
+    padding: 6px 4px;
+  }
+  .chartSelect {
+    gap: 6px;
+  }
+  .chartSelect label {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .chartSelect select {
+    width: 100%;
+    padding: 7px;
+  }
+  .chartSelect button {
+    align-self: flex-end;
+  }
+  .chartFooter {
+    justify-content: flex-end;
+  }
+  .chartFooter > div {
+    min-width: 100%;
+  }
+  .formulaBar {
+    gap: 5px;
+  }
+  .plotFormula {
+    font-size: 16px;
+  }
+  .plotZoom {
+    margin-left: auto;
+  }
+  .network text {
+    font-size: 18px;
+  }
+  .suggest {
+    font-size: 12px;
+    padding: 4px;
+  }
+  .chartCaption {
+    margin: 15px 0 10px;
+    font-size: 14px;
+  }
+}
+@media (max-width: 400px) {
+  .chartTypes button svg.lucide {
+    display: none;
+  }
+}

@@ -1,0 +1,21 @@
+name: 色譜提案 / Palette proposal
+description: 提議新增配色、字體或朱批短籤
+labels: [preset]
+body:
+  - type: input
+    id: preset_name
+    attributes:
+      label: 配方名稱 / Name
+    validations:
+      required: true
+  - type: textarea
+    id: preview
+    attributes:
+      label: 預覽與設計說明 / Screenshot and rationale
+    validations:
+      required: true
+  - type: textarea
+    id: json
+    attributes:
+      label: 配色 JSON 或 CSS / Palette JSON or CSS
+      render: json

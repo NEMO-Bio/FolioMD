@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <title>册页 FolioMD</title>
+  <defs>
+    <mask id="cut">
+      <path fill="#fff" d="M0 0h64v64H0z"/>
+      <g fill="#000">
+        <!-- Two slightly leaning uprights, bridged by the cuts of the folded leaf. -->
+        <path d="M22 9l6-.6L21.4 55l-6.1.4zM39 9h5.6L38 55.4l-6.2-.5z"/>
+        <path d="M10 21l30.6-.6 2.5 5.8-34 .8zm-2.2 17.8 46.7-1.2-.8 6-46.5.7z"/>
+        <path d="M38-1v22.7q0 4.4 4 4.4H65V-1z"/>
+        <path d="M5 32.5l1.8-.2-.4 2-1.6-.3zM9 57h2l-.7 1.3H9zm37.8-26h1.6l-.3 1.8-1.2.3zm6 24.6 1.2-.3.4 1.8-1.5-.1z"/>
+      </g>
+    </mask>
+  </defs>
+  <g fill="#B63B2E">
+    <path mask="url(#cut)" d="M6.3 2.3 19 2l.7.6 8-.6L43 2.2 61.9 21v19l-.6 1.6.4 8.7-.3 8.6q-.3 3-3.5 3L40 61.5l-3.2.6-25.4-.4-1.7-.5-3.7.5Q2 62 2 58l.6-11.5-.7-5.2.5-16.1L2 17l.4-1.6L2 6.3q.1-4 4.3-4z"/>
+    <path d="M43 3.8 60.7 21 43 20.7z"/>
+  </g>
+</svg>
